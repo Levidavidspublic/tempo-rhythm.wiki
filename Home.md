@@ -2,6 +2,20 @@
 
 An executive-function aid for adults with ADHD, autism or learning disabilities: calendar, tasks and notes over one Markdown layer, with an adaptive coach.
 
+## Product documents (updated 2026-10-03)
+The six-document set. Each wiki page mirrors the file of the same name in [`docs/`](https://github.com/Division6066/tempo-rhythm/tree/integration/docs) on `integration`.
+
+| Page | What it covers |
+|---|---|
+| [PRD](PRD) | What Tempo is, users, goals, features, product rules |
+| [TRD](TRD) | Stack, environments, sign-in, AI routing, CI, review gate, env var names |
+| [App flow](App-Flow) | Routes today, sign-in flow, target click-paths |
+| [UI brief](UI-Brief) | References, layout, tokens, components, accessibility, tone |
+| [Backend schema](Backend-Schema) | Convex tables today, planner tables proposed, block model |
+| [Roadmap](Roadmap) | This weekend, the Sunday planner, next week, product phases |
+
+_The sections below were written on 2026-09-30; where they differ, the six documents above are newer._
+
 ## Where things stand (2026-09-30)
 The AI layer is down today: `convex/lib/ai_router.ts` needs the cancelled provider key (fix = #412). `/plan` is a scaffold; the working calendar is `/calendar` (PATH_DRIFT vs APP-FLOW). The coach page is a scaffold with template replies.
 
@@ -23,7 +37,7 @@ Sign-up works end to end, then first use (planner, calendar, chat).
 | #401 | TF-DOCS-01 docs/LEDGER.md stub | 10 |
 
 ## Pages
-[[Architecture]] · [[How the factory works|How-the-factory-works]] · [[Tickets and labels|Tickets-and-labels]] · [[Deploy flow|Deploy-flow]]
+[PRD](PRD) · [TRD](TRD) · [App flow](App-Flow) · [UI brief](UI-Brief) · [Backend schema](Backend-Schema) · [Roadmap](Roadmap) · [[Architecture]] · [[How the factory works|How-the-factory-works]] · [[Tickets and labels|Tickets-and-labels]] · [[Deploy flow|Deploy-flow]]
 
 ---
 Sources: `docs/tempo-flow/02-TRD.md (v2 2026-09-20 + decision update 2026-09-30)` · `docs/tempo-flow/04-PRD-TEMPO-FLOW.md (session-b)` · `docs/tempo-flow/03-APP-FLOW.md (v2)` · `docs/_shared/03b-product-stanzas.md`
