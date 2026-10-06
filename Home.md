@@ -1,44 +1,33 @@
-# Tempo Flow (`Division6066/tempo-rhythm`)
+# Tempo Flow (`Levidavidspublic/tempo-rhythm`)
 
-An executive-function aid for adults with ADHD, autism or learning disabilities: calendar, tasks and notes over one Markdown layer, with an adaptive coach.
+An executive-function coach and daily planner for adults with ADHD, autism or learning disabilities: an agent-first, modifiable markdown note taker with a coach chat beside it (live voice, English and Hebrew), plus scheduled jobs. (PRD §0, 5 Oct 2026.)
 
-## Product documents (updated 2026-10-03)
-The six-document set. Each wiki page mirrors the file of the same name in [`docs/`](https://github.com/Division6066/tempo-rhythm/tree/integration/docs) on `integration`.
+_Home updated 6 Oct 2026 (IDT). If a wiki page and the repo disagree, the repo on `integration` wins._
 
-| Page | What it covers |
-|---|---|
-| [PRD](PRD) | What Tempo is, users, goals, features, product rules |
-| [TRD](TRD) | Stack, environments, sign-in, AI routing, CI, review gate, env var names |
-| [App flow](App-Flow) | Routes today, sign-in flow, target click-paths |
-| [UI brief](UI-Brief) | References, layout, tokens, components, accessibility, tone |
-| [Backend schema](Backend-Schema) | Convex tables today, planner tables proposed, block model |
-| [Roadmap](Roadmap) | This weekend, the Sunday planner, next week, product phases |
+## Current product documents (5 Oct 2026)
 
-_The sections below were written on 2026-09-30; where they differ, the six documents above are newer._
-
-## Where things stand (2026-09-30)
-The AI layer is down today: `convex/lib/ai_router.ts` needs the cancelled provider key (fix = #412). `/plan` is a scaffold; the working calendar is `/calendar` (PATH_DRIFT vs APP-FLOW). The coach page is a scaffold with template replies.
-
-## Weekend goal
-Sign-up works end to end, then first use (planner, calendar, chat).
-
-## Ticket order (all labelled `triaged`; none is `ready`)
-| Issue | Ticket | Order |
+| Page | What it covers | Source on `integration` |
 |---|---|---|
-| #407 | TF-W01 Playwright smoke vs preview | 1 |
-| #408 | TF-W02 Sign-up end to end | 2 |
-| #409 | TF-W03 Turnstile on sign-up | 3 |
-| #410 | TF-W04 Brain dump to Today | 4 |
-| #411 | TF-W05 Calendar Day/Week/Month | 5 |
-| #412 | TF-W06 AI calls off the cancelled provider | 6 |
-| #413 | TF-W07 Coach chat real reply | 7 |
-| #400 | TF-CI-02 Playwright Google Fonts | 8 |
-| #399 | TF-CI-01 Pin bun-version | 9 |
-| #401 | TF-DOCS-01 docs/LEDGER.md stub | 10 |
+| [PRD](PRD) | Verdict, horizons ([NW] next week / [MVP] / [END]), the NW exit check (§3.1), features F-01…F-131, modules (§5), rules, runtime models | [`docs/PRD.md`](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/PRD.md) @ 3af307e (#645) |
+| [TRD](TRD) | Stack (Convex Agent + Vercel AI SDK, json-render), routing (DeepSeek V4.1 Flash interim, Deepgram Flux / Nova-3 `he`), blocks, modules, memory, voice, RTL, security rules, CI | [`docs/TRD.md`](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/TRD.md) @ 3af307e (#645) |
 
-## Pages
-[PRD](PRD) · [TRD](TRD) · [App flow](App-Flow) · [UI brief](UI-Brief) · [Backend schema](Backend-Schema) · [Roadmap](Roadmap) · [[Architecture]] · [[How the factory works|How-the-factory-works]] · [[Tickets and labels|Tickets-and-labels]] · [[Deploy flow|Deploy-flow]]
+**Older companion docs (3 Oct, written before the 5 Oct PRD; where they differ, the PRD/TRD win):** [App flow](App-Flow) · [UI brief](UI-Brief) · [Backend schema](Backend-Schema) · [Roadmap](Roadmap)
 
----
-Sources: `docs/tempo-flow/02-TRD.md (v2 2026-09-20 + decision update 2026-09-30)` · `docs/tempo-flow/04-PRD-TEMPO-FLOW.md (session-b)` · `docs/tempo-flow/03-APP-FLOW.md (v2)` · `docs/_shared/03b-product-stanzas.md`
-_Draft by Grok Bot, 2026-09-30 (IDT). Not pushed._
+## Maps
+
+- [[Architecture maps (Archify)|Architecture-maps]]: system architecture + factory workflow, from `docs/architecture/` (5 Oct; predates the 5 Oct PRD).
+- [[Graphify map|Graphify-map]]: code graph summary from the latest CI artifact (`integration` @ 10524f9, 6 Oct).
+- [[Architecture]]: the 1 Oct stack summary (older).
+
+## Factory
+
+- [[Factory loop|Factory-loop]]: the batch loop (one Bugbot review per loop), copied from `factory/LOOP.md`.
+- [[How the factory works|How-the-factory-works]] · [[Tickets and labels|Tickets-and-labels]] · [[Deploy flow|Deploy-flow]] (1 Oct pages, partly superseded by the loop).
+
+## Where things stand (6 Oct)
+
+- Next week's target (PRD §3.1): magic link → write a note → talk or type to a coach that acts (notes, Today, templates, scheduled jobs), English or Hebrew, on `preview.tempoflow.dev`.
+- The 9-ticket NW batch (1 data + 8 components) is **not filed yet**. Batches B01–B04 built planner, settings and coach-control components the PRD places at MVP; most are not wired into pages.
+- Open tickets were annotated on 6 Oct with a "Doc sync, 6 Oct" note saying which 5 Oct PRD section governs them. Only Amit deploys to live.
+
+_The 30 Sep weekend ticket order (#407–#413, #399–#401) that used to be here is superseded; see the issues list and the PRD._
