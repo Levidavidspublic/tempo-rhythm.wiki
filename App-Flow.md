@@ -1,169 +1,93 @@
-# Tempo Flow: App Flow
+# App flow
 
-> **Last updated 2026-10-03** (IDT) · Written by Grok Bot from the sources below · Decisions are Amit's.
-> **Sources:** factory-v2 product docs v2 (20 Sep 2026): `03-APP-FLOW.md` · Basic Memory notes `Weekend factory plan 2026-10-02`, `Weekend goals 2026-10-02`, `Next week — factory decisions and research 2026-10-03` · plan-v3 `WEEKEND-PLAN.md` (legal pages, approval flow) · the 3 Oct component map (code read at `58e36a6`, updated to `5b9675e`) and live walk of `preview.tempoflow.dev` (3 Oct, 13:30–13:43 IDT, signed in by magic link as a test account) · umbrella [#546](https://github.com/Division6066/tempo-rhythm/issues/546) · repo `apps/web/app/**`, `apps/web/proxy.ts`, `apps/web/lib/tempo-nav.ts`.
-> **Markers:** UNKNOWN = not known or not decided. (EXTRAPOLATED) = Grok Bot's own fill, not a decision. Newer Amit decisions win over older sources; conflicts are listed in §9.
-> **Companion docs:** [PRD](PRD) · [TRD](TRD) · [UI brief](UI-Brief) · [Backend schema](Backend-Schema) · [Roadmap](Roadmap)
+## Verdict
 
-Two layers are described here: **what the app does today** (§1–§3, from code and the live walk) and **the target flows** (§4–§7, from the 20 Sep design plus 1–3 Oct decisions).
+The routes below exist as files on `integration` at `5504fc40`. A file existing is not proof the screen works. Browser acceptance of the whole set is UNKNOWN.
 
-## 1. Routes today
+Levels are Amit and Nir, 2026-11-05. They are newer than the morning ladder in this file. Alpha is web only. It replaces NotePlan, a chatbot, and Basic Memory-style memory. Executor is in the backend. The person never connects an MCP. Stock text models only. MVP is that alpha, plus the Expo screens under Mobile, plus voice-to-voice on a rented GPU.
 
-Public (no sign-in): `/`, `/sign-in`, `/sign-up`, `/terms`, `/privacy`, `/contact`, `/success`, `/api/health`. Any other route redirects to `/sign-in?next=…` when signed out (`apps/web/proxy.ts`).
-Signed in: 45 page files, grouped as in the sidebar (`apps/web/lib/tempo-nav.ts`). States: **wired** = reads and writes Convex · **partly** = some controls wired · **placeholder** = generic scaffold, no data.
+## Alpha path
 
-| Group | Route | State (code `5b9675e` + live 3 Oct) | Ticket(s) |
-|---|---|---|---|
-| Flow | `/today` | partly · loads; quick-add, tick, local brain-dump sort, agenda, energy pick work; AI "Turn this into a plan" fails (provider) | #449, #536–#538, #412, #479 |
-| Flow | `/dashboard` | redirect to `/today` | — |
-| Flow | `/daily-note` | placeholder | #450, #446 |
-| Flow | `/brain-dump` | placeholder | #545, #535 |
-| Flow | `/coach` | wired · a reply comes back | #413, #412 |
-| Flow | `/plan` | placeholder · "Continue" / "Review" do nothing | #451, #542 |
-| Library | `/tasks`, `/tasks/priority`, `/tasks/energy`, `/tasks/checklists` | wired · create, complete, filters persist; no delete; repeat never spawns | #452, #539 |
-| Library | `/notes` | wired · create persists | #453 |
-| Library | `/notes/[id]` | wired but **crashes on a bad id** | #526 (PR #547 open) |
-| Library | `/journal` | placeholder | #454, #446 |
-| Library | `/calendar` | wired but **add event never appears** (live); date only, no time | #527, #411, #543 |
-| Library | `/habits` | wired · create, check persist; 24-hour window bug | #455, #540 |
-| Library | `/habits/[id]` | placeholder · not linked from `/habits` | #455, #541 |
-| Library | `/routines`, `/routines/[id]` | placeholder | #456, #447 |
-| Library | `/goals`, `/goals/[id]`, `/goals/progress` | placeholder | #457, #458 |
-| Library | `/projects`, `/projects/[id]`, `/projects/[id]/kanban` | partly / wired / wired · "Home Reset" project is hard-coded; kanban moves persist | #459 |
-| You | `/insights` | wired but **skeleton never resolves** (live) | #528, #460 |
-| You | `/history` | wired · chat history empty state works | #461 (scope conflict) |
-| You | `/activity` | placeholder | #462 |
-| You | `/tracking` | partly · streak tile real; **focus blocks lost on reload** | #463, #534, #544 |
-| You | `/templates`, `/templates/editor/[id]`, `/templates/sketch`, `/templates/builder`, `/templates/run/[id]` | placeholder | #464, #466, #448 |
-| You | `/search`, `/command`, `/empty-states` | placeholder (⌘K palette navigates only) | #468, #476, #469 |
-| Settings | `/settings/profile`, `/settings/preferences`, `/settings/integrations` | placeholder (theme and dyslexia font are device-local) | #470, #471, #472 |
-| Settings | `/billing`, `/billing/trial-end` | placeholder | #473 |
-| Settings | `/notifications`, `/ask-founder` | placeholder | #474, #475 |
-| Settings | `/settings/passkeys` | "Passkeys, coming soon" | #478 |
-| Onboarding | `/onboarding` | placeholder | #477 |
+Web only. Recurring tasks, automatic email alerts, several email accounts, WhatsApp, Discord, and reminders are not on this path.
 
-Planned public routes (T-LEGAL, plan-v3): `/cookies`, and Hebrew `/he/terms`, `/he/privacy`, `/he/cookies` (`dir="rtl"`, `lang="he"`), linked in the footer and on sign-up.
+1. Marketing home: `apps/web/app/page.tsx`. About, contact, privacy, terms, changelog sit beside it.
+2. Sign in: `apps/web/app/sign-in/page.tsx`. Magic link. No password on the product target.
+3. Sign up: `apps/web/app/sign-up/page.tsx`. Paid sign-up enters at once. Beta testers wait for Amit's approval. Guest sign-in is preview only.
+4. Onboarding: `apps/web/app/(bare)/onboarding/page.tsx`.
+5. The day: `apps/web/app/(tempo)/today/page.tsx` and `apps/web/app/(tempo)/plan/page.tsx`. Also `apps/web/app/(bare)/daily-note/page.tsx`. Which one is the single front door is UNKNOWN. Do not invent a fourth.
+6. Notes: `notes/page.tsx`, `notes/[id]/page.tsx`, and `p/[pageId]/page.tsx`. There is no separate "lecture" route. Adding one is EXTRAPOLATED and not required.
+7. Chatbot: `coach/page.tsx`, `brain-dump/page.tsx`, `command/page.tsx`.
+8. Memory: `settings/memory/page.tsx` and `settings/memory/import/page.tsx`.
+9. `calendar`, `week`, `week/[week]`, `projects`, and `projects/[id]` are listed under Other routes. Whether the alpha NotePlan shape uses them is UNKNOWN. Do not add a new screen for that.
+10. Template routes exist: `templates/page.tsx`, `templates/editor/[id]/page.tsx`, `templates/sketch/page.tsx`, plus `(bare)/templates/builder` and `(bare)/templates/run/[id]`. Whether the alpha opens them is UNKNOWN.
+11. The person never connects an MCP. Executor is in the backend. `settings/integrations/page.tsx` exists, and its file comment names MCP tokens. It is not an alpha step. A separate screen for the Executor backend is UNKNOWN.
 
-## 2. Sign-in flow (web, decided: magic link only)
+A break has no route named "break". Whether the web break is breathwork, a template, or a chat reply is UNKNOWN. `apps/mobile/app/(tempo)/breathwork.tsx` is mobile, so it is outside the alpha path.
 
-```mermaid
-flowchart TD
-  A["Any signed-in route, signed out"] -->|proxy redirect| B["/sign-in?next=route"]
-  B -->|enter email, Send magic link| C["Email from noreply@tempoflow.dev, link valid 30 min"]
-  C -->|open link| D{"Account exists for this email?"}
-  D -->|yes| E["Signed in (30-day session)"]
-  D -->|no, under the sign-up cap| F["users row + subscriptionStates row created"]
-  F --> E
-  D -->|no, cap reached| G["Blocked: how and with what copy is UNKNOWN"]
-  E --> H["next route, or /today"]
-  E -->|Sign out| B
-```
+## MVP path
 
-- No password field anywhere on web.
-- Next week the cap becomes an approval flow: the person asks to join, Amit gets an email with Approve / Reject, the person sees "You're on the list. We'll email you when you're in." (wording EXTRAPOLATED in plan-v3). Anyone approved before stays approved.
-- Turnstile on sign-up: next week.
-- **Phone app:** sign-in method UNKNOWN (OTP or magic link, [#425](https://github.com/Division6066/tempo-rhythm/issues/425)). Today `apps/mobile` still shows password sign-in.
-- A magic link asked for from a per-PR preview URL most likely lands on `preview.tempoflow.dev`, because `SITE_URL` on `ceaseless-dog-617` points there (EXTRAPOLATED). E2E tests sign in with a stored session file instead (`TEMPO_E2E_STORAGE_STATE`).
+The alpha path, plus Expo mobile, plus voice-to-voice on a rented GPU.
 
-## 3. Today's daily loop (what works now)
+Mobile screens are the ones already listed under Mobile. Do not add one.
 
-1. Sign in → `/today` ("Hi, User" until #479).
-2. Quick-add a task for today, tick it. Only 3 open tasks show; the rest link to `/tasks`.
-3. Today's calendar events and the habit strip show (habits can't be checked from the strip yet).
-4. Brain dump: "Sort locally" + "Add selected to today" works; the AI plan path needs the provider fix.
-5. `/tasks` for the full list; `/habits` to check a habit; `/notes` for notes; `/coach` to chat.
+Voice on the phone: `apps/mobile/app/(tempo)/voice-call.tsx`. The web voice surface is UNKNOWN in the route list. Whether that same mobile screen is also a Gen 2 phone call is UNKNOWN.
 
-Gaps for a Sunday planner (umbrella [#546](https://github.com/Division6066/tempo-rhythm/issues/546)): no day plan or time blocks, yesterday's open tasks vanish, habit "today" is a rolling 24 h window, no task delete, no event time or end.
+## Gen 1 path
 
-## 4. Target: the main click-path (FD-01)
+StudyFetch-like, Wispr Flow-like dictation, NotebookLM-like, a CLI, and advanced search.
 
-The first-release gate: sign in → empty Today → brain dump → proposal → **Add N to Today** → reload, same order → tick one.
-In the 20 Sep design, accepted rows become `task` blocks appended to today's daily page.
+- Study and lecture notes stay on the note pages in the alpha path. A separate StudyFetch-like screen is not in this list. UNKNOWN.
+- Wispr Flow-like dictation: no route in this list. UNKNOWN.
+- NotebookLM-like: no route in this list. UNKNOWN.
+- CLI: no route in this list. A screen for it is UNKNOWN.
+- `search` is listed under Other routes. Whether that route is the Gen 1 advanced search is UNKNOWN.
 
-```mermaid
-flowchart TD
-  A["/sign-in (magic link)"] --> B["/today"]
-  B -->|Brain dump| C["/brain-dump (20 Sep name: /dump)"]
-  C -->|Turn this into a plan| D["Proposal: accept, edit, reject rows"]
-  D -->|Add N to Today| E["Code validates, writes to today"]
-  E --> B
-  D -->|Start over| C
-  B -->|tap task| F["Task sheet: edit, delete with undo"]
-  B -->|Start| G["Timer on Next up"]
-  B --> H["/plan day / week / month"]
-  H -->|tap block| F
-  B --> I["/notes"]
-  I -->|New page| K["Template proposed; one tap accepts"]
-  K --> J["/notes/id: text plus drawn blocks"]
-  B --> L["/coach"]
-  L -->|Panic| M["Grounding card, 10-second action"]
-  M -->|adds a tiny task| B
-  L -->|crisis words| N["Fixed resources card; coaching stops; no model call"]
-  B --> P["Settings"]
-  P --> R["Nags"]
-  P --> T["What Tempo remembers"]
-  R -->|nag fires| S["Nag in the user's own words"]
-  S -->|Do it now / Snooze / Not today| B
-```
+## Gen 1.1 and 1.5
 
-The 20 Sep route names `/dump`, `/dump/proposal`, `/study/*`, `/settings/nags`, `/settings/memory` don't exist in the repo. Mapping `/dump` → `/brain-dump` is (EXTRAPOLATED). Homes for nags, memory and study: UNKNOWN (20 Sep proposed the paths above as EXTRAPOLATED routes).
+Several email accounts, WhatsApp, Discord, and reminders. Recurring tasks and automatic email alerts sit here, not in the alpha.
 
-## 5. Target: Sunday planner flow (#546, EXTRAPOLATED design, not built)
+- Email: `settings/integrations/page.tsx` exists. A screen that connects several accounts is UNKNOWN.
+- WhatsApp: no route in this list. UNKNOWN.
+- Discord: no route in this list. UNKNOWN.
+- Reminders: `settings/nags/page.tsx` and `notifications/page.tsx` exist. Whether those two are the whole reminder surface is UNKNOWN.
+- Recurring tasks: `tasks` is listed under Other routes. A route named for recurrence is not in this list. UNKNOWN.
+- Automatic email alerts: no route in this list. UNKNOWN.
 
-1. Morning on `/today`: "Plan for today" panel: intention, top 3 tasks, energy pick, then **This is my day** (commits the day plan).
-2. Time blocks on a timeline for the local day (`/plan` Day view); tick a block done or let it go ("skipped" is neutral).
-3. "Still open from earlier days" strip: move tasks to today with one tap.
-4. Habit strip: check and undo by **local calendar day**; `/habits/[id]` shows a 6-week grid.
-5. `/tracking`: logged focus blocks are saved and survive reload.
-6. `/brain-dump`: capture, sort into a task or note, or let go.
-7. `/calendar`: events get a start and end time, edit and delete.
+## Gen 2
 
-Order and tickets: [Roadmap](Roadmap) §3. Schema: [Backend schema](Backend-Schema) §3.
+Read-only assistant. Phone calls. The website as a read-only API. No route is named for those. Those screens are UNKNOWN. Do not add them inside an alpha or MVP ticket.
 
-## 6. Target: nags, templates, memory, coach
+## Gen 3
 
-**Nag flow** (rule from 20 Sep; steps EXTRAPOLATED):
-1. On a task or habit: **Nag me about this.**
-2. The user types phrases in their own words (acronyms and in-jokes are the point).
-3. The app may offer phrases derived from the user's own words; each shows where it came from; accept or reject each.
-4. A nag with no accepted phrase can't be switched on.
-5. At the due time a Convex cron picks the nag and one phrase and delivers it. Delivery at V1 beyond in-app: UNKNOWN.
-6. Answers: **Do it now** (opens Today with that task as Next up), **Snooze**, **Not today**. "Not today" is never failure; partial credit applies.
-7. The answer is logged as dosing data, never shown as a streak.
+Read-write. Compliance level UNKNOWN. No route is named. That screen is UNKNOWN.
 
-**Template flow:** New page → the app proposes one template (daily / weekly / monthly pages get theirs on first open) → code copies the body, resolves tokens like `{{next_monday}}`, gives every block a fresh id → **Make this page a template** works on any page. Whether the app picks silently or always shows its pick: UNKNOWN.
+## Other routes already in the web app
 
-**Memory flow:** "What Tempo remembers": view, forget one, forget all, export as markdown. The coach calls `context` before replying and `remember` after.
+These files exist. Their generation is not re-decided here. Treat them as present, not as alpha or MVP promises.
 
-**Coach:** opens at the current dial (0–10). Bad-day words lower the dial by two and say so. Panic → grounding card + one 10-second action.
+`dashboard`, `activity`, `calendar`, `goals`, `goals/[id]`, `goals/progress`, `habits`, `habits/[id]`, `history`, `insights`, `journal`, `modules`, `modules/preview/[draftId]`, `projects`, `projects/[id]`, `projects/[id]/kanban`, `routines`, `routines/[id]`, `search`, `tasks`, `tasks/checklists`, `tasks/energy`, `tasks/priority`, `tracking`, `week`, `week/[week]`, `billing`, `billing/trial-end`, `admin/approvals`, `ask-founder`, `empty-states`, `settings`, `settings/preferences`, `settings/privacy`, `settings/profile`, `settings/passkeys`, `checkout`, `success`, `page1`, `page2`, `page3`.
 
-## 7. Screen states and copy
+`empty-states` is a gallery route, not a user destination.
 
-| Screen | Empty | Error | What the AI does |
-|---|---|---|---|
-| Today | "Nothing on today yet. A brain dump takes a minute." All done: "That's the list. Rest counts." | "Couldn't load today. Your list is safe." + Retry (EXTRAPOLATED copy) | No call on load. Pacing 2→4 tasks in Now; late tasks slide to Later without comment. |
-| Brain dump | "Everything. Any order. Fragments are fine." | Text kept; Try again | Nothing until submit. |
-| Proposal | All rejected: button off | Falls back to the rule-based local split (EXTRAPOLATED) | Turns lines into tasks with duration and reason. Nothing written until the tap. |
-| Plan | Fixed events only | Retry | No model; elastic items reflow around fixed ones. |
-| Note page | Blank editor | A broken block draws as "This part has a problem." + Undo. No JSON. (EXTRAPOLATED) | On request, proposes edits by block id; accept or reject each. |
-| Coach | Opens at the dial | "The coach is offline. Your list still works." (EXTRAPOLATED) | Replies at the dial's intensity. Crisis words: fixed card, no model call. |
-| Billing | Price shows "—" until loaded | inline | None. Billing is never hidden. |
+## Mobile
 
-Repo copy guide: [`brand-voice.md`](https://github.com/Division6066/tempo-rhythm/blob/integration/docs/design/claude-export/design-system/brand-voice.md) ("Warm, direct, specific, never shaming").
+Under `apps/mobile/app/(tempo)`:
 
-## 8. Rules on every screen
+Tabs: `today`, `tasks`, `notes`, `coach`.
 
-Never shame · accept / reject is law · undo for 5 minutes inside the app, confirm anything external · study never mixes into `/today` · a screen never holds a use-case · no JSON, ever · every visible control does its job ("works after sign-in") · signed-in screenshots never go on GitHub.
+Also: `calendar`, `capture`, `habits`, `journal`, `routines`, `templates`, `tracking`, `settings`, `accessibility`, `breathwork`, `movement`, `session-player`, `voice-call`, `page/[id]`.
 
-## 9. Conflicts and open questions
+Auth: `sign-in`, `sign-up`, `onboarding`, `paywall`.
 
-| Older source | Newer decision or fact (wins) |
-|---|---|
-| 20 Sep: `/sign-in` = "email magic link or password" | 1–2 Oct: magic link only on web. |
-| 20 Sep: ten V0 screens with routes `/dump`, `/plan?view=`, `/study`, `/settings` … | Repo has 45 page routes with other names (e.g. `/brain-dump`, `/calendar`, `/settings/profile`). The 30 Sep wiki called this "PATH_DRIFT". Which naming wins: UNKNOWN. |
-| 20 Sep: Today pulls from one daily page of blocks | #546 (3 Oct) builds the Sunday planner on typed tables (`dayPlans`, `timeBlocks`, …). Not an Amit ruling either way: UNKNOWN. |
+The paywall must not offer Stripe. It must not be the live guest door.
 
-Open (UNKNOWN): nag delivery channel at V1 · whether a brain dump is kept as a page · homes for nags, memory, templates and study · timeline start (06:00 or wake time) · week start Sunday or Monday (code: Monday; #546 question 3) · what the capped-out sign-up screen says · `/history` meaning (chat history in code vs completed items in #461).
+## Movement rules
 
----
-_Wiki copy of [`docs/APP-FLOW.md`](https://github.com/Division6066/tempo-rhythm/blob/integration/docs/APP-FLOW.md) on `integration`. Edit the repo file; the wiki follows._
+- A coach change shows Accept, Edit, and Reject before data changes, except where the open confidence clash in [SPEC.md](./SPEC.md) is later decided.
+- Undo is available for at least 5 minutes after an AI change.
+- Hebrew flips the layout. English does not flip inside a Hebrew page's numbers or code.
+- Settings is the door for profile, privacy, memory, nags, and integrations. Billing is `(tempo)/billing` and the bare trial-end page. The live processor is Whop or Paddle, not the Polar route, once config catches up.
+
+## Sources
+
+Route list from `apps/web/app` and `apps/mobile/app` at `5504fc40`. [PRD.md](./PRD.md). Amit and Nir, 2026-11-05.

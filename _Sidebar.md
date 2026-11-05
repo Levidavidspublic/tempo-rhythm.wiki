@@ -1,26 +1,33 @@
 **Tempo Flow**
 
 - [Home](Home)
+- [Product index](Product-index)
 
-**Product documents (5 Oct)**
+**Product**
+
 - [PRD](PRD)
-- [TRD](TRD)
-
-**Older (3 Oct)**
-- [App flow](App-Flow)
-- [UI brief](UI-Brief)
-- [Backend schema](Backend-Schema)
+- [Spec](Spec)
+- [Pricing and plans](Pricing-and-Plans)
 - [Roadmap](Roadmap)
-
-**Maps**
-- [Architecture maps](Architecture-maps)
-- [Graphify map](Graphify-map)
-- [Architecture (1 Oct)](Architecture)
+- [App flow](App-Flow)
+- [Design](Design)
+- [Kit](Kit)
+- [UX guidelines](UX-Guidelines)
+- [Architecture](Architecture)
+- [Backend schema](Backend-Schema)
+- [TRD](TRD)
+- [Tech stack](Tech-Stack)
+- [Config plan](Config-Plan)
 
 **Factory**
+
 - [Factory loop](Factory-loop)
 - [How the factory works](How-the-factory-works)
 - [Tickets and labels](Tickets-and-labels)
 - [Deploy flow](Deploy-flow)
 
-_PRD mirror updated 2026-11-05. Other pages last updated 2026-10-06._
+**Older maps**
+
+- [Architecture maps](Architecture-maps)
+- [Graphify map](Graphify-map)
+- [UI brief](UI-Brief)
