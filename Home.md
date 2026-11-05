@@ -2,13 +2,13 @@
 
 An executive-function coach and daily planner for adults with ADHD, autism or learning disabilities: an agent-first, modifiable markdown note taker with a coach chat beside it (live voice, English and Hebrew), plus scheduled jobs. (PRD §0, 5 Oct 2026.)
 
-_Home updated 6 Oct 2026 (IDT). If a wiki page and the repo disagree, the repo on `integration` wins._
+_Home updated 5 Nov 2026 for the PRD mirror only. If a wiki page and the repo disagree, the repo file wins. The new PRD is on `docs/tempo-product-docs-2026-11-05`, not on `integration` yet._
 
 ## Current product documents (5 Oct 2026)
 
 | Page | What it covers | Source on `integration` |
 |---|---|---|
-| [PRD](PRD) | Verdict, horizons ([NW] next week / [MVP] / [END]), the NW exit check (§3.1), features F-01…F-131, modules (§5), rules, runtime models | [`docs/PRD.md`](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/PRD.md) @ 3af307e (#645) |
+| [PRD](PRD) | MVP, Gen 1, Gen 2, Gen 3, from Amit's 5 Nov words. Mirror only | [`docs/product/PRD.md`](https://github.com/Levidavidspublic/tempo-rhythm/blob/docs/tempo-product-docs-2026-11-05/docs/product/PRD.md) @ c8aa7900 (draft PR #1359). Not on `integration` yet |
 | [TRD](TRD) | Stack (Convex Agent + Vercel AI SDK, json-render), routing (DeepSeek V4.1 Flash interim, Deepgram Flux / Nova-3 `he`), blocks, modules, memory, voice, RTL, security rules, CI | [`docs/TRD.md`](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/TRD.md) @ 3af307e (#645) |
 
 **Older companion docs (3 Oct, written before the 5 Oct PRD; where they differ, the PRD/TRD win):** [App flow](App-Flow) · [UI brief](UI-Brief) · [Backend schema](Backend-Schema) · [Roadmap](Roadmap)

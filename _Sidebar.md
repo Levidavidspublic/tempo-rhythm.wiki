@@ -23,4 +23,4 @@
 - [Tickets and labels](Tickets-and-labels)
 - [Deploy flow](Deploy-flow)
 
-_Last updated 2026-10-06_
+_PRD mirror updated 2026-11-05. Other pages last updated 2026-10-06._
