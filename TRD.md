@@ -1,3 +1,27 @@
+# Tempo Flow TRD navigation
+
+The repository default branch holds the canonical [PRD](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/PRD.md) and [TRD](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/TRD.md). Use current decisions and implementation contracts for the InsForge handoff.
+
+## Screens and data contracts
+
+Start with the screen map for intended routes and states. Its older Convex call names are design proposals. InsForge migrations and the named data adapters show the current database contract. The presence of a table does not prove that a screen uses it.
+
+- [Current decisions](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/DECISIONS.md)
+- [Screen-to-route map](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/design/v3/screen-map.md)
+- [Screen inventory](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/design/zen/pack/screens.json)
+- [Notes data contract](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/contracts/CORE-WEB-NOTES.md)
+- [Editor contract](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/contracts/CORE-WEB-EDITOR-MODES.md)
+- [Planner data adapter](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/apps/web/lib/data/time-blocks/insforge-time-blocks.ts)
+- [Owner-filtered transport](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/apps/web/lib/insforge/owner-row-transport.ts)
+- [InsForge migration plan](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/backlog/INSFORGE-MIGRATION-PLAN.md)
+- [InsForge migrations](https://github.com/Levidavidspublic/tempo-rhythm/tree/integration/insforge/migrations)
+- [SQL fixtures](https://github.com/Levidavidspublic/tempo-rhythm/tree/integration/insforge/tests)
+
+## Archived wiki text
+
+<details>
+<summary>Read the previous wiki snapshot</summary>
+
 # TRD
 
 ## Verdict
@@ -63,3 +87,5 @@ Editing `.github/**`, `convex/schema.ts`, `convex/auth*`, or any `.env` file, un
 ## Sources
 
 [PRD.md](./PRD.md), [TECH-STACK.md](./TECH-STACK.md), [SPEC.md](./SPEC.md). `docs/HARD_RULES.md` at `5504fc40`. Amit, 2026-10-13 through 2026-11-05.
+
+</details>

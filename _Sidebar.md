@@ -1,11 +1,14 @@
 **Tempo Flow**
 
+- [Canonical PRD](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/PRD.md)
+- [Canonical TRD](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/TRD.md)
+
 - [Home](Home)
 - [Product index](Product-index)
 
 **Product**
 
-- [PRD](PRD)
+- [PRD navigation and archive](PRD)
 - [Spec](Spec)
 - [Pricing and plans](Pricing-and-Plans)
 - [Roadmap](Roadmap)
@@ -15,7 +18,7 @@
 - [UX guidelines](UX-Guidelines)
 - [Architecture](Architecture)
 - [Backend schema](Backend-Schema)
-- [TRD](TRD)
+- [TRD navigation and archive](TRD)
 - [Tech stack](Tech-Stack)
 - [Config plan](Config-Plan)
 

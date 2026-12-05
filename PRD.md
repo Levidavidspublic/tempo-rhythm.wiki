@@ -1,3 +1,27 @@
+# Tempo Flow PRD navigation
+
+The repository default branch holds the canonical [PRD](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/PRD.md) and [TRD](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/TRD.md). Use current decisions and implementation contracts for the InsForge handoff.
+
+## Screens and data contracts
+
+Start with the screen map for intended routes and states. Its older Convex call names are design proposals. InsForge migrations and the named data adapters show the current database contract. The presence of a table does not prove that a screen uses it.
+
+- [Current decisions](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/DECISIONS.md)
+- [Screen-to-route map](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/design/v3/screen-map.md)
+- [Screen inventory](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/design/zen/pack/screens.json)
+- [Notes data contract](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/contracts/CORE-WEB-NOTES.md)
+- [Editor contract](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/contracts/CORE-WEB-EDITOR-MODES.md)
+- [Planner data adapter](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/apps/web/lib/data/time-blocks/insforge-time-blocks.ts)
+- [Owner-filtered transport](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/apps/web/lib/insforge/owner-row-transport.ts)
+- [InsForge migration plan](https://github.com/Levidavidspublic/tempo-rhythm/blob/integration/docs/backlog/INSFORGE-MIGRATION-PLAN.md)
+- [InsForge migrations](https://github.com/Levidavidspublic/tempo-rhythm/tree/integration/insforge/migrations)
+- [SQL fixtures](https://github.com/Levidavidspublic/tempo-rhythm/tree/integration/insforge/tests)
+
+## Archived wiki text
+
+<details>
+<summary>Read the previous wiki snapshot</summary>
+
 # PRD
 
 ## Verdict
@@ -141,3 +165,5 @@ Also history, not deleted:
 ## Sources
 
 Amit, 2026-11-05 evening, which wins over his morning words the same day. `Downloads/nir-followup-2026-11-05/01-cursor-tempo-docs-nir-update.md`. `docs/factory/FACTORY-LOOP.md` section 7. Basic Memory `project-tempo-flow` (facts through 2026-11-01) and the morning 2026-11-05 MVP session note. `docs/PRD.md` in this repo (version 5 Oct 2026) as history. Downloads named in the morning draft of this file stay history: `handoff-2026-09-15/session-b/04-PRD-TEMPO-FLOW.md` (file date 2026-09-30), `handoff-2026-09-15/factory-v2-2026-09-19/products` (2026-09-19 and 2026-09-30), `grokbot-tempo-omniagent-2026-10-29/tempo/project-docs-2026-10-21/PRD.md` (folder date 2026-10-29), `tier-economics-2026-11-03/tempo-omniagent-tier-economics-2026-11-03.md`, `claude-jobs-2026-11-04/03-t3-tempo-docs.md`, `nir-questions-2026-11-04/`. OmniAgent files were not used.
+
+</details>
